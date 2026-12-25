@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Nursery/Primary School, Udu - Check Result</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fff7e6;padding:10px}
+header.top{background:#f9a826;text-align:center;padding:18px 10px;border-radius:12px 12px 0 0}
+header.top h1{font-size:20px;line-height:1.3}
+header.top p{font-size:13px;margin-top:4px}
+header.top .badge{display:inline-block;background:#1a3a5c;color:#fff;padding:7px 12px;border-radius:20px;font-size:12px;margin-top:8px;line-height:1.4}
+main.box{background:#fff;max-width:750px;margin:0 auto;padding:14px;border:2px solid #f9a826;border-top:none;border-radius:0 0 12px 12px;box-shadow:0 5px 15px rgba(0,0,0,.1);overflow:hidden}
+.login{text-align:center}.login h2{color:#1a3a5c;margin-bottom:8px}.login p{font-size:13px;color:#666;margin-bottom:12px;line-height:1.5}
+.login input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;font-size:16px;text-align:center;text-transform:uppercase}
+.login input[type=email],.login input[type=password]{text-transform:none}
+.login button{width:100%;padding:13px;background:#1a3a5c;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
+.admin-link{margin-top:14px;color:#fff;background:#f9a826!important}
+.info{background:#fff3d6;padding:10px;border-radius:8px;font-size:12px;margin-top:15px;text-align:left;line-height:1.7}.info b{color:#1a3a5c}
+#result,#adminBox{display:none}
+.pupil-head{display:flex;gap:12px;background:#f9f9f9;padding:12px;border-radius:10px;margin-bottom:12px}
+.avatar{width:56px;height:56px;background:#1a3a5c;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold;flex-shrink:0}
+.pupil-info{flex:1;min-width:0}.pupil-head h3{font-size:17px;color:#1a3a5c}.pupil-head p{font-size:12px;color:#555;margin-top:3px;line-height:1.5}
+.parent-pos{font-size:14px;font-weight:bold;color:#1a3a5c;margin-top:8px;background:#fff7e6;padding:8px 10px;border-radius:8px;border:1px solid #f9a826}
+.position-box{background:#fff7e6;border:1px dashed #f9a826;padding:10px;border-radius:8px;margin-top:10px}
+.position-box label{font-size:12px;font-weight:bold;color:#1a3a5c;display:block}
+.position-row{display:flex;gap:8px;margin-top:8px}.position-row input{padding:10px 8px;border:1px solid #1a3a5c;border-radius:6px;font-size:13px;flex:1;min-width:0}
+.savePosBtn{background:#1a3a5c;color:#fff;padding:10px 14px;border:none;border-radius:6px;font-size:13px;font-weight:bold}
+.savedPos{font-size:13px;font-weight:bold;color:#1a3a5c;margin-top:8px}
+.table-wrap{overflow-x:auto;width:100%}table{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}
+th,td{border:1px solid #ddd;padding:8px;text-align:center;white-space:nowrap}th{background:#1a3a5c;color:#fff;font-size:12px}
+td:first-child{text-align:left;font-weight:500;white-space:normal;min-width:130px}td.total{font-weight:bold;background:#fff7e6}
+.summary,.admin-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:15px;text-align:center}
+.card{background:#fff7e6;padding:10px 6px;border-radius:10px;border:1px solid #f9a826}.card b{font-size:17px;color:#1a3a5c;display:block}.card span{font-size:11px;color:#666}
+.remark{background:#e8f5e9;padding:12px;border-radius:8px;margin-top:15px;font-size:13px;line-height:1.5}
+.back{width:100%;padding:11px;background:#eee;border:none;border-radius:8px;margin-top:12px;cursor:pointer}
+.printBtn{width:100%;padding:12px;background:#f9a826;border:none;border-radius:8px;margin-top:10px;font-weight:bold}
+.legend{text-align:center;font-size:11px;color:#666;margin-top:8px;line-height:1.6}
+.viewBtn{background:#1a3a5c;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-size:12px}
+.class-head td{background:#fff3d6!important;font-weight:bold;color:#1a3a5c;text-align:left!important}
+footer{max-width:750px;margin:10px auto 0;text-align:center;font-size:11px;color:#888}
+@media print{body{background:#fff}main.box{border:none;box-shadow:none}.back,.printBtn,.viewBtn,.position-box{display:none}}
+@media(max-width:520px){body{padding:6px}header.top h1{font-size:18px}main.box{padding:10px}.pupil-head{flex-direction:column}.position-row{flex-direction:column}.savePosBtn{width:100%}}
+</style>
+</head>
+<body>
+<div style="max-width:750px;margin:0 auto">
+<header class="top">
+<h1>🌟 GOLDEN NURSERY/PRIMARY SCHOOL, UDU</h1>
+<p>Udu, Delta State | Your Child's Education Is Your Family's Future</p>
+<div class="badge">PARENT RESULT PORTAL - 2026/2027 SESSION</div>
+</header>
+<main class="box">
+<section id="loginBox" class="login">
+<h2>Check Your Child's Result</h2>
+<input type="text" id="pupilId" placeholder="PUPIL ID e.g. GNP/055">
+<input type="password" id="pin" placeholder="PIN">
+<button onclick="checkResult()">VIEW RESULT ➜</button>
+<p id="error" style="color:red;font-size:13px;margin-top:10px"></p>
+<button class="admin-link" onclick="showAdminLogin()">🔐 CLICK HERE FOR ADMIN LOGIN</button>
+<aside class="info"><b>For Parents:</b><br>Use the Pupil ID and PIN given to you by the school.<br>If you lost your PIN, please contact the school.</aside>
+</section>
+
+<section id="adminLoginBox" class="login" style="display:none">
+<h2>🔐 Admin Login</h2>
+<p>Enter admin email and password created in Firebase.</p>
+<input type="email" id="adminEmail" placeholder="ADMIN EMAIL">
+<input type="password" id="adminPin" placeholder="ADMIN PASSWORD">
+<button onclick="checkAdmin()">LOGIN AS ADMIN</button>
+<p id="adminError" style="color:red;font-size:13px;margin-top:10px"></p>
+<button class="back" onclick="backToLogin()">← Back to Parent Login</button>
+</section>
+
+<section id="adminBox">
+<h2 style="color:#1a3a5c;text-align:center">👑 Admin Dashboard - All Pupils</h2>
+<p id="uploadMsg" style="text-align:center;color:green;font-size:13px;margin-top:8px"></p>
+<div class="admin-stats">
+<div class="card"><b id="totalPupils">0</b><span>TOTAL PUPILS</span></div>
+<div class="card"><b id="avgAll">0%</b><span>SCHOOL AVERAGE</span></div>
+<div class="card"><b id="topPupil">-</b><span>TOP PUPIL</span></div>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Name</th><th>Class</th><th>ID / PIN</th><th>Average</th><th>Grade</th><th>Action</th></tr></thead>
+<tbody id="adminTable"></tbody>
+</table></div>
+<button class="back" onclick="logout()">← Logout Admin</button>
+</section>
+
+<section id="result">
+<article class="pupil-head">
+<div class="avatar" id="avatar">F</div>
+<div class="pupil-info">
+<h3 id="rName"></h3><p id="rInfo"></p>
+<div class="parent-pos">Position: <span id="parentPosText">Not set yet</span></div>
+<div class="position-box" id="teacherBox">
+<label>✏️ TEACHER ONLY - Type position and save to Firebase:</label>
+<div class="position-row">
+<input type="text" id="posInput" placeholder="e.g. 1st out of 12">
+<button class="savePosBtn" onclick="savePosition()">💾 SAVE</button>
+</div>
+<p class="savedPos" id="savedPosText"></p>
+<p id="saveMsg" style="font-size:12px;color:green"></p>
+</div>
+</div>
+</article>
+<div class="table-wrap"><table>
+<thead><tr><th>Subject</th><th>Test 1<br>20%</th><th>Test 2<br>20%</th><th>Exam<br>60%</th><th>Total</th><th>Grade</th></tr></thead>
+<tbody id="rTable"></tbody>
+</table></div>
+<p class="legend">Test 1 (20%) + Test 2 (20%) + Exam (60%) = Total<br>A = Excellent (80-100) | B = V. Good (70-79) | C = Good (60-69) | D = Pass (50-59) | E = Fail (0-49)</p>
+<div class="summary">
+<div class="card"><b id="rTotal">0</b><span>TOTAL SCORE</span></div>
+<div class="card"><b id="rAvg">0%</b><span>AVERAGE</span></div>
+<div class="card"><b id="rGrade">A</b><span>OVERALL GRADE</span></div>
+</div>
+<p class="remark" id="rRemark"></p>
+<button class="printBtn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+<button class="back" onclick="logout()">← Check Another Pupil</button>
+<button class="back" id="backToAdminBtn" style="display:none" onclick="backToAdmin()">← Back to Admin Dashboard</button>
+</section>
+</main>
+<footer>© Golden Nursery & Primary School, Udu.</footer>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDnzSjsKDe0-IvUMRKd66_qB8fkNa9vbZ4",
+  authDomain: "golden-school-udu.firebaseapp.com",
+  projectId: "golden-school-udu",
+  storageBucket: "golden-school-udu.firebasestorage.app",
+  messagingSenderId: "947610549964",
+  appId: "1:947610549964:web:de872c38c2ab973ee6cc69"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+const CLASS_ORDER = {"Creche":1,"KG One":2,"KG Two":3,"KG Three":4,"Basic One":5,"Basic Two":6,"Basic Three":7,"Basic Four":8,"Basic Five":9};
+let currentPupilId = "";
+let isAdminMode = false;
+
+const pupilsDB = {
+"GNP/055":{pin:"5555",name:"Joshua Matthew",class:"Creche",position:"6th",scores:{"English Studies":[13,15,36],"Mathematics":[10,15,38],"Reading":[12,13,35],"Handwriting":[10,13,30],"Social Studies":[20,10,30],"Christian Religious Studies":[20,18,32],"PHE":[16,18,33],"Basic Science":[10,12,30],"Information":[11,13,30],"Creative Art":[10,13,32],"Self Expression":[10,12,30],"Poem/Rhymes":[12,14,30],"Speech":[10,10,35]}},
+"GNP/066":{pin:"6666",name:"Munachi Ejike",class:"KG One",position:"5th",scores:{"English Studies":[20,19,43],"Mathematics":[17,18,40],"Reading":[14,16,35],"Handwriting":[14,16,48],"Social Studies":[20,20,55],"Christian Religious Studies":[13,20,48],"PHE":[20,20,55],"Basic Science":[13,15,54],"Information":[10,12,60],"Creative Art":[14,16,40],"Self Expression":[13,13,62],"Poem/Rhymes":[14,16,45],"Speech":[12,13,30]}},
+"GNP/100":{pin:"1010",name:"Nathan Okiokio",class:"KG Two",position:"2nd",scores:{"English Studies":[20,20,60],"Mathematics":[20,20,60],"Reading":[18,20,30],"Handwriting":[18,17,51],"Social Studies":[20,18,51],"Christian Religious Studies":[20,20,43],"PHE":[20,20,60],"Basic Science":[20,20,50],"Information":[20,20,50],"Creative Art":[16,18,50],"Self Expression":[18,20,60],"Poem/Rhymes":[16,18,55],"Speech":[18,20,50]}},
+"GNP/110":{pin:"1111",name:"Perla Bricibe",class:"KG Two",position:"4th",scores:{"English Studies":[18,18,50],"Mathematics":[18,20,55],"Reading":[12,13,30],"Handwriting":[17,16,40],"Social Studies":[20,16,43],"Christian Religious Studies":[16,16,51],"PHE":[20,17,60],"Basic Science":[20,14,40],"Information":[16,20,30],"Creative Art":[14,16,45],"Self Expression":[16,14,43],"Poem/Rhymes":[19,19,57],"Speech":[18,18,56]}},
+"GNP/120":{pin:"1212",name:"Excel Danty",class:"KG Two",position:"5th",scores:{"English Studies":[17,18,41],"Mathematics":[20,20,50],"Reading":[12,13,30],"Handwriting":[18,18,51],"Social Studies":[16,16,43],"Christian Religious Studies":[20,12,51],"PHE":[17,20,60],"Basic Science":[17,14,40],"Information":[10,20,40],"Creative Art":[14,16,45],"Self Expression":[14,16,60],"Poem/Rhymes":[15,16,30],"Speech":[12,13,45]}},
+"GNP/130":{pin:"1313",name:"Faith Matthew",class:"KG Two",position:"1st",scores:{"English Studies":[19,19,58],"Mathematics":[20,20,60],"Reading":[18,20,60],"Handwriting":[18,17,52],"Social Studies":[20,20,60],"Christian Religious Studies":[20,20,60],"PHE":[20,16,60],"Basic Science":[17,17,50],"Information":[20,20,50],"Creative Art":[16,18,50],"Self Expression":[18,20,60],"Poem/Rhymes":[16,18,55],"Speech":[18,20,50]}},
+"GNP/140":{pin:"1414",name:"Miracle Courage",class:"KG Two",position:"3rd",scores:{"English Studies":[18,18,60],"Mathematics":[20,19,60],"Reading":[15,18,30],"Handwriting":[17,18,49],"Social Studies":[20,20,43],"Christian Religious Studies":[20,20,51],"PHE":[20,20,55],"Basic Science":[20,20,40],"Information":[13,20,30],"Creative Art":[14,16,46],"Self Expression":[16,18,60],"Poem/Rhymes":[16,14,55],"Speech":[16,18,45]}},
+"GNP/700":{pin:"7070",name:"Stephanie Ighowho",class:"KG Three",position:"3rd",scores:{"English Studies":[20,18,52],"Mathematics":[19,20,58],"Reading":[14,16,30],"Handwriting":[16,17,50],"Social Studies":[16,20,60],"Christian Religious Studies":[15,16,43],"PHE":[16,20,53],"Basic Science":[10,16,34],"Information":[20,18,48],"Creative Art":[16,18,50],"Self Expression":[16,18,34],"Poem/Rhymes":[14,16,34],"Speech":[16,18,50]}},
+"GNP/800":{pin:"8080",name:"Isabella Oghenerukevwe",class:"KG Three",position:"1st",scores:{"English Studies":[20,20,55],"Mathematics":[20,20,59],"Reading":[18,20,60],"Handwriting":[16,18,53],"Social Studies":[20,20,51],"Christian Religious Studies":[16,20,51],"PHE":[20,20,60],"Basic Science":[12,16,48],"Information":[20,18,42],"Creative Art":[16,18,50],"Self Expression":[18,20,51],"Poem/Rhymes":[16,18,55],"Speech":[18,20,50]}},
+"GNP/900":{pin:"9090",name:"Eromosele Courage",class:"KG Three",position:"2nd",scores:{"English Studies":[19,20,58],"Mathematics":[19,20,60],"Reading":[16,18,45],"Handwriting":[17,18,53],"Social Studies":[20,15,51],"Christian Religious Studies":[16,20,45],"PHE":[20,15,60],"Basic Science":[13,16,34],"Information":[20,18,36],"Creative Art":[16,18,50],"Self Expression":[18,20,34],"Poem/Rhymes":[16,18,60],"Speech":[18,20,50]}},
+"GNP/150":{pin:"1515",name:"Rex Oguike",class:"Basic One",position:"1st",scores:{"English Studies":[18,17,50],"Mathematics":[18,20,55],"Literature":[16,18,40],"History":[16,14,45],"Handwriting":[18,14,55],"Security Education":[18,14,42],"Social Studies":[16,12,42],"Christian Religious Studies":[18,18,54],"Civic Education":[16,20,54],"Physical/Health Education":[18,18,54],"Basic Science":[20,16,54],"Basic Technology":[15,10,40],"Information Technology":[18,14,48],"Verbal Reasoning":[20,20,60],"Quantitative Reasoning":[18,16,50],"Creative Art":[15,16,50],"Speech":[20,20,60]}},
+"GNP/160":{pin:"1616",name:"Amanda Danty",class:"Basic One",position:"2nd",scores:{"English Studies":[16,18,36],"Mathematics":[14,16,30],"Literature":[16,12,42],"History":[16,14,40],"Handwriting":[15,14,50],"Security Education":[17,16,51],"Social Studies":[12,16,42],"Christian Religious Studies":[11,14,30],"Civic Education":[16,17,48],"Physical/Health Education":[16,18,30],"Basic Science":[16,14,30],"Basic Technology":[16,14,45],"Information Technology":[16,12,34],"Verbal Reasoning":[20,20,60],"Quantitative Reasoning":[16,18,36],"Creative Art":[17,17,52],"Speech":[20,20,60]}},
+"GNP/170":{pin:"1717",name:"Princess Matthew",class:"Basic One",position:"4th",scores:{"English Studies":[14,16,30],"Mathematics":[16,14,36],"Literature":[16,14,40],"History":[16,16,38],"Handwriting":[13,12,40],"Security Education":[12,14,40],"Social Studies":[16,10,39],"Christian Religious Studies":[10,10,30],"Civic Education":[15,10,40],"Physical/Health Education":[16,14,45],"Basic Science":[16,10,24],"Basic Technology":[16,18,27],"Information Technology":[12,10,33],"Verbal Reasoning":[18,16,60],"Quantitative Reasoning":[14,16,36],"Creative Art":[15,15,50],"Speech":[14,10,36]}},
+"GNP/180":{pin:"1818",name:"Daniella Eromosele",class:"Basic One",position:"3rd",scores:{"English Studies":[16,14,30],"Mathematics":[18,16,32],"Literature":[14,12,40],"History":[16,12,45],"Handwriting":[10,16,50],"Security Education":[16,15,49],"Social Studies":[16,15,48],"Christian Religious Studies":[16,18,30],"Civic Education":[15,16,33],"Physical/Health Education":[15,16,30],"Basic Science":[14,16,35],"Basic Technology":[12,10,33],"Information Technology":[12,16,42],"Verbal Reasoning":[14,16,36],"Quantitative Reasoning":[10,10,30],"Creative Art":[15,17,50],"Speech":[15,16,49]}},
+"GNP/019":{pin:"1919",name:"Flourish Akoko",class:"Basic One",position:"",scores:{"English Studies":[16,16,50],"Mathematics":[16,15,50],"Literature":[15,15,49],"History":[15,16,49],"Handwriting":[15,16,49],"Security Education":[15,15,48],"Social Studies":[15,16,49],"Christian Religious Studies":[16,16,50],"Civic Education":[15,15,48],"Physical/Health Education":[15,15,48],"Basic Science":[15,15,49],"Basic Technology":[15,15,48],"Information Technology":[15,15,48],"Verbal Reasoning":[14,15,47],"Quantitative Reasoning":[15,15,48],"Creative Art":[15,16,49],"Speech":[15,15,48]}},
+"GNP/020":{pin:"2020",name:"Cherish Akoko",class:"Basic One",position:"",scores:{"English Studies":[17,17,52],"Mathematics":[16,17,51],"Literature":[16,16,50],"History":[16,17,50],"Handwriting":[16,16,50],"Security Education":[16,16,50],"Social Studies":[16,17,50],"Christian Religious Studies":[17,16,51],"Civic Education":[16,16,50],"Physical/Health Education":[16,16,50],"Basic Science":[16,16,50],"Basic Technology":[16,16,50],"Information Technology":[16,16,50],"Verbal Reasoning":[16,16,50],"Quantitative Reasoning":[16,17,51],"Creative Art":[16,17,51],"Speech":[16,16,50]}},
+"GNP/210":{pin:"2121",name:"Delight Esietano",class:"Basic Two",position:"4th",scores:{"English Studies":[18,12,30],"Mathematics":[12,18,24],"Literature":[12,10,36],"History":[14,16,30],"Handwriting":[14,13,45],"Security Education":[18,18,55],"Social Studies":[18,17,45],"Christian Religious Studies":[8,18,24],"Civic Education":[12,12,36],"Physical/Health Education":[18,10,33],"Basic Science":[18,18,30],"Basic Technology":[14,10,27],"Information Technology":[18,14,48],"Verbal Reasoning":[8,18,30],"Quantitative Reasoning":[14,12,40],"Creative Art":[17,14,50],"Speech":[14,18,48]}},
+"GNP/220":{pin:"2222",name:"Emmanuella Ile",class:"Basic Two",position:"1st",scores:{"English Studies":[14,16,45],"Mathematics":[12,18,40],"Literature":[16,16,48],"History":[18,16,51],"Handwriting":[14,18,55],"Security Education":[18,14,48],"Social Studies":[14,16,45],"Christian Religious Studies":[16,20,54],"Civic Education":[20,16,54],"Physical/Health Education":[18,14,48],"Basic Science":[16,18,51],"Basic Technology":[16,12,42],"Information Technology":[16,18,42],"Verbal Reasoning":[20,16,60],"Quantitative Reasoning":[20,20,60],"Creative Art":[17,16,55],"Speech":[20,20,60]}},
+"GNP/230":{pin:"2323",name:"Treasure Okigbo",class:"Basic Two",position:"1st",scores:{"English Studies":[16,16,58],"Mathematics":[20,20,60],"Literature":[18,16,51],"History":[16,16,48],"Handwriting":[18,16,50],"Security Education":[16,14,50],"Social Studies":[16,16,57],"Christian Religious Studies":[16,18,51],"Civic Education":[16,18,51],"Physical/Health Education":[20,20,60],"Basic Science":[15,16,46],"Basic Technology":[15,16,49],"Information Technology":[18,20,60],"Verbal Reasoning":[18,20,60],"Quantitative Reasoning":[20,20,60],"Creative Art":[15,17,55],"Speech":[20,20,60]}},
+"GNP/240":{pin:"2424",name:"Nathaniel Eromosele",class:"Basic Three",position:"2nd",scores:{"English Studies":[18,20,30],"Mathematics":[16,18,40],"Literature":[10,14,30],"History":[20,6,30],"Handwriting":[12,16,40],"Security Education":[15,10,30],"Social Studies":[14,15,30],"Christian Religious Studies":[20,10,35],"Civic Education":[10,20,32],"Physical/Health Education":[12,13,35],"Basic Science":[11,19,31],"Basic Technology":[18,16,45],"Information Technology":[10,10,38],"Verbal Reasoning":[20,18,60],"Quantitative Reasoning":[20,15,60],"Creative Art":[15,17,50],"Speech":[20,14,31]}},
+"GNP/250":{pin:"2525",name:"Precious Ogodo",class:"Basic Three",position:"1st",scores:{"English Studies":[17,18,54],"Mathematics":[18,17,54],"Literature":[17,17,53],"History":[17,17,52],"Handwriting":[17,18,53],"Security Education":[17,17,52],"Social Studies":[17,17,52],"Christian Religious Studies":[18,17,53],"Civic Education":[17,17,52],"Physical/Health Education":[17,17,52],"Basic Science":[17,17,53],"Basic Technology":[17,17,52],"Information Technology":[17,17,52],"Verbal Reasoning":[16,17,52],"Quantitative Reasoning":[17,17,52],"Creative Art":[17,18,53],"Speech":[17,17,52]}},
+"GNP/260":{pin:"2626",name:"Shalom Goodluck",class:"Basic Three",position:"",scores:{"English Studies":[16,17,51],"Mathematics":[17,16,51],"Literature":[16,16,50],"History":[16,15,49],"Handwriting":[16,16,50],"Security Education":[16,16,50],"Social Studies":[16,15,49],"Christian Religious Studies":[17,16,51],"Civic Education":[16,16,50],"Physical/Health Education":[16,16,50],"Basic Science":[16,16,50],"Basic Technology":[16,16,50],"Information Technology":[16,16,50],"Verbal Reasoning":[15,16,49],"Quantitative Reasoning":[16,16,50],"Creative Art":[16,17,51],"Speech":[16,16,50]}},
+"GNP/270":{pin:"2727",name:"Oghenerukevwe Ubi",class:"Basic Four",position:"1st",scores:{"English Studies":[20,15,45],"Mathematics":[17,18,45],"Literature":[15,15,35],"History":[15,14,35],"Handwriting":[15,15,45],"Security Education":[14,15,40],"Social Studies":[19,15,40],"Christian Religious Studies":[15,19,38],"Civic Education":[15,15,42],"Physical/Health Education":[14,18,38],"Basic Science":[14,16,32],"Basic Technology":[16,18,35],"Information Technology":[15,15,42],"Verbal Reasoning":[20,20,60],"Quantitative Reasoning":[20,20,60],"Creative Art":[15,16,43],"Speech":[20,15,30],"Agricultural Science":[20,8,25],"Home Economics":[10,12,38]}},
+"GNP/280":{pin:"2828",name:"Treasure Akoko",class:"Basic Five",position:"",scores:{"English Studies":[18,18,56],"Mathematics":[18,19,56],"Literature":[18,18,55],"History":[18,17,55],"Handwriting":[18,18,56],"Security Education":[18,18,55],"Social Studies":[18,17,55],"Christian Religious Studies":[18,18,56],"Civic Education":[18,18,55],"Physical/Health Education":[18,18,55],"Basic Science":[18,18,55],"Basic Technology":[18,18,55],"Information Technology":[18,18,55],"Verbal Reasoning":[17,18,54],"Quantitative Reasoning":[18,17,54],"Creative Art":[18,18,56],"Speech":[18,18,55],"Agricultural Science":[18,18,55],"Home Economics":[18,18,56]}},
+"GNP/290":{pin:"2929",name:"Afoke Abizor",class:"Basic Five",position:"",scores:{"English Studies":[17,17,53],"Mathematics":[17,18,53],"Literature":[17,17,52],"History":[17,16,51],"Handwriting":[17,17,52],"Security Education":[17,17,52],"Social Studies":[17,16,51],"Christian Religious Studies":[17,17,52],"Civic Education":[17,17,52],"Physical/Health Education":[17,17,52],"Basic Science":[17,17,52],"Basic Technology":[17,17,51],"Information Technology":[17,17,51],"Verbal Reasoning":[16,17,51],"Quantitative Reasoning":[17,16,51],"Creative Art":[17,17,52],"Speech":[17,17,51],"Agricultural Science":[17,17,52],"Home Economics":[17,17,52]}}
+};
+let pupilsCache = JSON.parse(JSON.stringify(pupilsDB));
+const docId = id => id.replace("/","_");
+const pupilIdFromDoc = id => id.replace("_","/");
+
+function getGrade(t){return t>=80?"A":t>=70?"B":t>=60?"C":t>=50?"D":"E"}
+function getGradeMeaning(g){return g==="A"?"Excellent":g==="B"?"V. Good":g==="C"?"Good":g==="D"?"Pass":"Fail"}
+function getAvg(p){let total=0,count=0;for(let s in p.scores){let a=p.scores[s];total+=a[0]+a[1]+a[2];count++}return count?total/count:0}
+function getSortedIds(){return Object.keys(pupilsCache).sort((a,b)=>{let ca=CLASS_ORDER[pupilsCache[a].class]||99,cb=CLASS_ORDER[pupilsCache[b].class]||99;return ca!==cb?ca-cb:pupilsCache[a].name.localeCompare(pupilsCache[b].name)})}
+function getPosition(id){return pupilsCache[id]?.position||""}
+
+async function savePosition(){
+  let pos=document.getElementById("posInput").value.trim();
+  if(!pos){document.getElementById("saveMsg").textContent="Type position first.";return}
+  try{
+    await updateDoc(doc(db,"pupils",docId(currentPupilId)),{position:pos});
+    pupilsCache[currentPupilId].position=pos;
+    document.getElementById("parentPosText").textContent=pos;
+    document.getElementById("savedPosText").textContent="Saved Position: "+pos;
+    document.getElementById("saveMsg").textContent="✅ Saved to Firebase. Parents on any phone will see it.";
+  }catch(e){document.getElementById("saveMsg").textContent="Save failed: "+e.message}
+}
+function showAdminLogin(){loginBox.style.display="none";adminLoginBox.style.display="block"}
+function backToLogin(){adminLoginBox.style.display="none";loginBox.style.display="block"}
+
+async function checkAdmin(){
+  let email=document.getElementById("adminEmail").value.trim();
+  let password=document.getElementById("adminPin").value;
+  let err=document.getElementById("adminError");
+  err.textContent="Logging in...";
+  try{
+    await signInWithEmailAndPassword(auth,email,password);
+    isAdminMode=true;
+    err.textContent="";
+    await openAdmin();
+  }catch(e){err.textContent="Login failed. Check email/password. "+e.code}
+}
+
+async function loadOrUploadPupils(){
+  let snap=await getDocs(collection(db,"pupils"));
+  if(snap.empty){
+    document.getElementById("uploadMsg").textContent="Uploading pupils to Firebase, please wait...";
+    for(let id in pupilsDB){
+      await setDoc(doc(db,"pupils",docId(id)),{pupilId:id,...pupilsDB[id]});
+    }
+    pupilsCache=JSON.parse(JSON.stringify(pupilsDB));
+    document.getElementById("uploadMsg").textContent="✅ All pupils uploaded to Firebase.";
+  }else{
+    pupilsCache={};
+    snap.forEach(d=>{let data=d.data();let id=data.pupilId||pupilIdFromDoc(d.id);pupilsCache[id]=data});
+    document.getElementById("uploadMsg").textContent="✅ Pupils loaded from Firebase.";
+  }
+}
+
+async function openAdmin(){
+  loginBox.style.display="none";adminLoginBox.style.display="none";result.style.display="none";adminBox.style.display="block";
+  try{await loadOrUploadPupils()}catch(e){document.getElementById("uploadMsg").textContent="Firebase error: "+e.message}
+  let html="",allAvg=0,topName="-",topAvg=0,count=0,lastClass="";
+  for(let id of getSortedIds()){
+    let p=pupilsCache[id],avg=getAvg(p);allAvg+=avg;count++;
+    if(avg>topAvg){topAvg=avg;topName=p.name}
+    if(p.class!==lastClass){html+=`<tr class="class-head"><td colspan="6">📚 ${p.class.toUpperCase()}</td></tr>`;lastClass=p.class}
+    let g=getGrade(avg);
+    html+=`<tr><td>${p.name}</td><td>${p.class}</td><td>${id}<br>PIN: ${p.pin}</td><td>${avg.toFixed(1)}%</td><td>${g} - ${getGradeMeaning(g)}<br><small>Pos: ${getPosition(id)||"Not set"}</small></td><td><button class="viewBtn" onclick="viewFromAdmin('${id}')">View</button></td></tr>`;
+  }
+  adminTable.innerHTML=html;
+  totalPupils.textContent=count;
+  avgAll.textContent=count?(allAvg/count).toFixed(1)+"%":"0%";
+  topPupil.textContent=topName;
+}
+function viewFromAdmin(id){isAdminMode=true;adminBox.style.display="none";showResult(id);backToAdminBtn.style.display="block"}
+function backToAdmin(){result.style.display="none";adminBox.style.display="block";backToAdminBtn.style.display="none"}
+
+function showResult(id){
+  currentPupilId=id;
+  let pupil=pupilsCache[id];
+  loginBox.style.display="none";adminLoginBox.style.display="none";result.style.display="block";
+  avatar.textContent=pupil.name[0];
+  rName.textContent=pupil.name;
+  rInfo.textContent=`Class: ${pupil.class} | ID: ${id} | Term: 1st Term | Session: 2026/2027`;
+  let saved=getPosition(id);
+  posInput.value=saved||"";
+  savedPosText.textContent=saved?"Saved Position: "+saved:"No position saved yet.";
+  parentPosText.textContent=saved||"Not set yet";
+  saveMsg.textContent="";
+  teacherBox.style.display=isAdminMode?"block":"none";
+  let grandTotal=0,cnt=0,html="";
+  for(let subject in pupil.scores){
+    let s=pupil.scores[subject],total=s[0]+s[1]+s[2];grandTotal+=total;cnt++;
+    let g=getGrade(total);
+    html+=`<tr><td>${subject}</td><td>${s[0]}</td><td>${s[1]}</td><td>${s[2]}</td><td class="total">${total}</td><td>${g} - ${getGradeMeaning(g)}</td></tr>`;
+  }
+  let avg=cnt?grandTotal/cnt:0;
+  rTable.innerHTML=html;rTotal.textContent=grandTotal;rAvg.textContent=avg.toFixed(1)+"%";
+  let overall=getGrade(avg);
+  rGrade.textContent=overall+" - "+getGradeMeaning(overall);
+  rRemark.innerHTML=`<b>Teacher's Remark:</b> ${avg>=80?"Excellent performance! Keep it up.":avg>=70?"Very good. Can do better with more effort.":avg>=60?"Good. Work harder for better result.":avg>=50?"Pass. Needs more effort.":"Fail. Needs serious improvement. Please encourage at home."} <br><b>Head Teacher's Remark:</b> Satisfactory.`;
+}
+
+async function checkResult(){
+  let id=document.getElementById("pupilId").value.trim().toUpperCase();
+  let pin=document.getElementById("pin").value.trim();
+  let error=document.getElementById("error");
+  isAdminMode=false;
+  error.textContent="Checking Firebase...";
+  try{
+    let snap=await getDoc(doc(db,"pupils",docId(id)));
+    if(snap.exists()){
+      pupilsCache[id]=snap.data();
+    }else if(!pupilsDB[id]){
+      error.textContent="Pupil ID not found. Check ID and try again.";return;
+    }else{
+      pupilsCache[id]=pupilsDB[id];
+      error.textContent="Note: Admin must login once to upload pupils to Firebase.";
+    }
+    if(String(pupilsCache[id].pin)!==pin){error.textContent="Wrong PIN. Ask school for correct PIN.";return}
+    error.textContent="";
+    showResult(id);
+  }catch(e){error.textContent="Firebase error: "+e.message}
+}
+
+async function logout(){
+  isAdminMode=false;
+  try{await signOut(auth)}catch(e){}
+  result.style.display="none";adminBox.style.display="none";adminLoginBox.style.display="none";loginBox.style.display="block";backToAdminBtn.style.display="none";
+  pupilId.value="";pin.value="";adminPin.value="";error.textContent="";adminError.textContent="";
+}
+
+window.checkResult=checkResult;
+window.showAdminLogin=showAdminLogin;
+window.backToLogin=backToLogin;
+window.checkAdmin=checkAdmin;
+window.viewFromAdmin=viewFromAdmin;
+window.backToAdmin=backToAdmin;
+window.savePosition=savePosition;
+window.logout=logout;
+</script>
+</body>
+</html>
